@@ -117,7 +117,7 @@ void GoniometerView::update(const SampleRingBuffer& ringBuffer, float elapsedSec
     // Plot the samples that have arrived since the last update
     const auto totalWritten = ringBuffer.getTotalWritten();
     const auto numNew = totalWritten >= lastTotalWritten ? totalWritten - lastTotalWritten : totalWritten;
-    const int numSamples = (int)juce::jmin<juce::uint64>(numNew, (juce::uint64)maxSamplesPerUpdate);
+    const int numSamples = (int)std::min<juce::uint64>(numNew, (juce::uint64)maxSamplesPerUpdate);
 
     if (!isLit && numSamples == 0)
         return;

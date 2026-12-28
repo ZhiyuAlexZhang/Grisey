@@ -27,7 +27,7 @@ namespace
 
             while (remaining > 0)
             {
-                const int length = (int) juce::jmin<juce::int64>(blockSize, remaining);
+                const int length = (int) std::min<juce::int64>(blockSize, remaining);
                 for (int i = 0; i < length; ++i, ++position)
                     block[(size_t) i] = (float) (amplitude * std::sin(startPhase + juce::MathConstants<double>::twoPi * frequency * (double) position / sampleRate));
 

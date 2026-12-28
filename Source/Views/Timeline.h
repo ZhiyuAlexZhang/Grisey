@@ -38,7 +38,7 @@ namespace Timeline
             seconds += (double)elapsedSeconds;
 
             const auto due = (juce::int64)(seconds * (double)slotsPerSecond);
-            const int completed = (int)juce::jmin<juce::int64>(due - counted, maxSlots);
+            const int completed = (int)std::min<juce::int64>(due - counted, maxSlots);
             counted = due;
             return completed;
         }
