@@ -58,3 +58,28 @@ jobs:
             build/Grisey_artefacts/Release/AU
             build/Grisey_artefacts/Release/CLAP
             build/Grisey_artefacts/Release/Standalone
+
+  linux:
+    name: Linux VST3
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install JUCE dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev libfontconfig1-dev libfreetype-dev libgl1-mesa-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev \
+            libxrandr-dev libxrender-dev ninja-build
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGRISEY_BUILD_CLAP=OFF
+
+      - name: Build VST3 and tests
+        run: cmake --build build --target Grisey_VST3 GriseyTests --parallel 2
+
+      - name: Unit tests
+        run: ctest --test-dir build --output-on-failure
